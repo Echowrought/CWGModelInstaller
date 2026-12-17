@@ -13,3 +13,6 @@
 *.vcxproj text eol=crlf
 *.filters text eol=crlf
 *.sh      text eol=lf
+
+# Assembly version
+*.s       text eol=lf
