@@ -1,4 +1,4 @@
-namespace CWGArtInstaller
+namespace CWGModelInstaller
 {
     partial class MainForm
     {
@@ -19,7 +19,7 @@ namespace CWGArtInstaller
 
         private void InitializeComponent()
         {
-            this.tabWizard = new CWGArtInstaller.WizardTabControl();
+            this.tabWizard = new CWGModelInstaller.WizardTabControl();
             this.tabPageWelcome = new System.Windows.Forms.TabPage();
             this.btnInstall = new System.Windows.Forms.Button();
             this.lblDescription = new System.Windows.Forms.Label();
@@ -34,7 +34,7 @@ namespace CWGArtInstaller
             this.btnClose = new System.Windows.Forms.Button();
             this.lblComplete = new System.Windows.Forms.Label();
             this.lblStatus = new System.Windows.Forms.Label();
-            this.progressBar = new CWGArtInstaller.ModernProgressBar();
+            this.progressBar = new CWGModelInstaller.ModernProgressBar();
             this.lblDownloading = new System.Windows.Forms.Label();
             this.tabPageManage = new System.Windows.Forms.TabPage();
             this.btnUninstall = new System.Windows.Forms.Button();
@@ -107,26 +107,28 @@ namespace CWGArtInstaller
             // 
             // lblDescription
             // 
-            this.lblDescription.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.lblDescription.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.lblDescription.Location = new System.Drawing.Point(6, 75);
             this.lblDescription.Name = "lblDescription";
             this.lblDescription.Size = new System.Drawing.Size(514, 40);
             this.lblDescription.TabIndex = 1;
-            this.lblDescription.Text = "This will enable local models for Warcraft III\r\nvia registry editor and install custom models for CWG in your Warcraft III folder";
+            this.lblDescription.Text = "This will enable local models for Warcraft III\r\nvia registry editor and install c" +
+    "ustom models for CWG in your Warcraft III folder";
             this.lblDescription.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // lblTitle
             // 
-            this.lblTitle.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.lblTitle.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 20F);
             this.lblTitle.Location = new System.Drawing.Point(6, 18);
             this.lblTitle.Name = "lblTitle";
             this.lblTitle.Size = new System.Drawing.Size(514, 45);
             this.lblTitle.TabIndex = 0;
-            this.lblTitle.Text = "CWG Art Installer";
+            this.lblTitle.Text = "CWG Model Installer";
             this.lblTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblTitle.Click += new System.EventHandler(this.lblTitle_Click);
             // 
             // tabPagePath
             // 
@@ -156,7 +158,7 @@ namespace CWGArtInstaller
             // 
             // lblPathStatus
             // 
-            this.lblPathStatus.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.lblPathStatus.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.lblPathStatus.ForeColor = System.Drawing.SystemColors.GrayText;
             this.lblPathStatus.Location = new System.Drawing.Point(30, 98);
@@ -177,7 +179,7 @@ namespace CWGArtInstaller
             // 
             // txtInstallPath
             // 
-            this.txtInstallPath.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.txtInstallPath.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.txtInstallPath.Location = new System.Drawing.Point(30, 68);
             this.txtInstallPath.Name = "txtInstallPath";
@@ -186,7 +188,7 @@ namespace CWGArtInstaller
             // 
             // lblSelectPath
             // 
-            this.lblSelectPath.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.lblSelectPath.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.lblSelectPath.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.lblSelectPath.Location = new System.Drawing.Point(6, 20);
@@ -225,7 +227,7 @@ namespace CWGArtInstaller
             // 
             // lblComplete
             // 
-            this.lblComplete.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.lblComplete.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.lblComplete.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold);
             this.lblComplete.ForeColor = System.Drawing.Color.SeaGreen;
@@ -239,7 +241,7 @@ namespace CWGArtInstaller
             // 
             // lblStatus
             // 
-            this.lblStatus.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.lblStatus.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.lblStatus.ForeColor = System.Drawing.SystemColors.GrayText;
             this.lblStatus.Location = new System.Drawing.Point(30, 112);
@@ -250,7 +252,7 @@ namespace CWGArtInstaller
             // 
             // progressBar
             // 
-            this.progressBar.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.progressBar.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.progressBar.Location = new System.Drawing.Point(60, 80);
             this.progressBar.Name = "progressBar";
@@ -259,7 +261,7 @@ namespace CWGArtInstaller
             // 
             // lblDownloading
             // 
-            this.lblDownloading.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.lblDownloading.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.lblDownloading.Font = new System.Drawing.Font("Segoe UI", 18F);
             this.lblDownloading.Location = new System.Drawing.Point(6, 20);
@@ -320,7 +322,7 @@ namespace CWGArtInstaller
             // 
             // lblManageDescription
             // 
-            this.lblManageDescription.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.lblManageDescription.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.lblManageDescription.Location = new System.Drawing.Point(6, 75);
             this.lblManageDescription.Name = "lblManageDescription";
@@ -331,14 +333,14 @@ namespace CWGArtInstaller
             // 
             // lblManageTitle
             // 
-            this.lblManageTitle.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.lblManageTitle.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.lblManageTitle.Font = new System.Drawing.Font("Segoe UI", 20F);
             this.lblManageTitle.Location = new System.Drawing.Point(6, 18);
             this.lblManageTitle.Name = "lblManageTitle";
             this.lblManageTitle.Size = new System.Drawing.Size(514, 45);
             this.lblManageTitle.TabIndex = 0;
-            this.lblManageTitle.Text = "CWG Art Installer";
+            this.lblManageTitle.Text = "CWG Model Installer";
             this.lblManageTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // tabPageValidate
@@ -384,7 +386,7 @@ namespace CWGArtInstaller
             // 
             // lblValidateSummary
             // 
-            this.lblValidateSummary.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.lblValidateSummary.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.lblValidateSummary.Location = new System.Drawing.Point(20, 166);
             this.lblValidateSummary.Name = "lblValidateSummary";
@@ -394,7 +396,7 @@ namespace CWGArtInstaller
             // 
             // lblCheckModels
             // 
-            this.lblCheckModels.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.lblCheckModels.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.lblCheckModels.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.lblCheckModels.Location = new System.Drawing.Point(20, 124);
@@ -404,7 +406,7 @@ namespace CWGArtInstaller
             // 
             // lblCheckRegistry
             // 
-            this.lblCheckRegistry.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.lblCheckRegistry.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.lblCheckRegistry.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.lblCheckRegistry.Location = new System.Drawing.Point(20, 98);
@@ -425,7 +427,7 @@ namespace CWGArtInstaller
             // 
             // txtValidatePath
             // 
-            this.txtValidatePath.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.txtValidatePath.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.txtValidatePath.Location = new System.Drawing.Point(150, 63);
             this.txtValidatePath.Name = "txtValidatePath";
@@ -443,7 +445,7 @@ namespace CWGArtInstaller
             // 
             // lblValidateTitle
             // 
-            this.lblValidateTitle.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.lblValidateTitle.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.lblValidateTitle.Font = new System.Drawing.Font("Segoe UI", 18F);
             this.lblValidateTitle.Location = new System.Drawing.Point(6, 12);
@@ -481,7 +483,7 @@ namespace CWGArtInstaller
             // 
             // lblUninstallComplete
             // 
-            this.lblUninstallComplete.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.lblUninstallComplete.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.lblUninstallComplete.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold);
             this.lblUninstallComplete.ForeColor = System.Drawing.Color.SeaGreen;
@@ -495,7 +497,7 @@ namespace CWGArtInstaller
             // 
             // lblUninstallDetails
             // 
-            this.lblUninstallDetails.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.lblUninstallDetails.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.lblUninstallDetails.ForeColor = System.Drawing.SystemColors.GrayText;
             this.lblUninstallDetails.Location = new System.Drawing.Point(20, 75);
@@ -506,7 +508,7 @@ namespace CWGArtInstaller
             // 
             // lblUninstallTitle
             // 
-            this.lblUninstallTitle.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.lblUninstallTitle.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.lblUninstallTitle.Font = new System.Drawing.Font("Segoe UI", 18F);
             this.lblUninstallTitle.Location = new System.Drawing.Point(6, 20);
@@ -527,7 +529,7 @@ namespace CWGArtInstaller
             this.MaximizeBox = false;
             this.Name = "MainForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "CWG Art Installer";
+            this.Text = "CWG Model Installer";
             this.tabWizard.ResumeLayout(false);
             this.tabPageWelcome.ResumeLayout(false);
             this.tabPagePath.ResumeLayout(false);
@@ -543,7 +545,7 @@ namespace CWGArtInstaller
 
         #endregion
 
-        private CWGArtInstaller.WizardTabControl tabWizard;
+        private CWGModelInstaller.WizardTabControl tabWizard;
         private System.Windows.Forms.TabPage tabPageWelcome;
         private System.Windows.Forms.Button btnInstall;
         private System.Windows.Forms.Label lblDescription;
@@ -558,7 +560,7 @@ namespace CWGArtInstaller
         private System.Windows.Forms.Button btnClose;
         private System.Windows.Forms.Label lblComplete;
         private System.Windows.Forms.Label lblStatus;
-        private CWGArtInstaller.ModernProgressBar progressBar;
+        private CWGModelInstaller.ModernProgressBar progressBar;
         private System.Windows.Forms.Label lblDownloading;
         private System.Windows.Forms.TabPage tabPageManage;
         private System.Windows.Forms.Button btnUninstall;

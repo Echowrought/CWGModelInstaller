@@ -1,7 +1,7 @@
 using System;
 using System.Windows.Forms;
 
-namespace CWGArtInstaller
+namespace CWGModelInstaller
 {
     /// <summary>
     /// A TabControl whose tab headers are visible in the Visual Studio designer

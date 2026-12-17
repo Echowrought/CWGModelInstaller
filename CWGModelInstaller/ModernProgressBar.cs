@@ -3,7 +3,7 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 
-namespace CWGArtInstaller
+namespace CWGModelInstaller
 {
     /// <summary>
     /// A flat, rounded progress bar with a violet-to-blue fill. Works as a drop-in ProgressBar:

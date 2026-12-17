@@ -1,7 +1,7 @@
 using System;
 using Microsoft.Win32;
 
-namespace CWGArtInstaller
+namespace CWGModelInstaller
 {
     /// <summary>Reads and sets HKCU\Software\Blizzard Entertainment\Warcraft III\Allow Local Files.</summary>
     internal static class LocalFilesRegistry

@@ -8,18 +8,16 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace CWGArtInstaller
+namespace CWGModelInstaller
 {
     public partial class MainForm : Form
     {
         private const string ZipFileName = "war3mapImported.zip";
 
-        // A full CWG 1.30 war3mapImported folder is about 964 MB. Anything from 900 MB up counts as
-        // 1.30 (leaves room for small differences between installs), so the normal Manage buttons
-        // are shown. A smaller folder means an older pack, so the user is offered the 1.30 update.
-        private const string AssetsVersion = "1.30";
-        private const long Pack130Bytes = 964L * 1024 * 1024;        // reference size of the 1.30 pack
-        private const long MinimumAssetsBytes = 900L * 1024 * 1024;  // below this = older pack
+        // The newest pack version. Whether the installed folder matches it is decided by
+        // PackManifest (every file and size in assets\pack_files.txt), not by folder size,
+        // because the 1.30 and 1.36 packs are almost the same size.
+        private const string AssetsVersion = PackManifest.PackVersion;
 
         private const string CheckMark = "\u2714";  // ✔
         private const string CrossMark = "\u2716";  // ✖
@@ -29,7 +27,7 @@ namespace CWGArtInstaller
         private CancellationTokenSource _cts;
         private bool _busy;
         private bool _closeWhenCancelled;
-        private bool _replaceOldModels; // true while installing the 1.30 update over an older version
+        private bool _replaceOldModels; // true while replacing an older pack with the newest one
 
         public MainForm()
         {
@@ -67,40 +65,46 @@ namespace CWGArtInstaller
         }
 
         /// <summary>
-        /// If war3mapImported is installed but smaller than 900 MB, it's an older art pack:
-        /// ask the user to install the CWG 1.30 assets (old folder is deleted, new one downloaded).
+        /// Checks whether the installed war3mapImported matches the newest pack (every file present with
+        /// the right size). Up to date: show the Validate / Reinstall / Uninstall page. Otherwise ask the
+        /// user to install the newest pack (old folder is deleted, new one downloaded).
         /// </summary>
         private async Task OfferAssetsUpdateAsync()
         {
             string path = WarcraftPathFinder.FindInstallPath(out _);
             if (path == null) return;
-
-            string[] modelFolders = WarcraftPathFinder.FindExistingModelFolders(path);
-            if (modelFolders.Length == 0) return;
+            if (WarcraftPathFinder.FindExistingModelFolders(path).Length == 0) return;
 
             UseWaitCursor = true;
-            long size;
+            PackManifest.CheckResult check;
             try
             {
-                size = await Task.Run(() => GetFolderSize(modelFolders));
+                check = await Task.Run(() => PackManifest.Check(path));
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, "Could not check the installed CWG models:\n\n" + ex.Message,
+                    Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
             }
             finally
             {
                 UseWaitCursor = false;
             }
 
-            if (size >= MinimumAssetsBytes)
+            if (check.UpToDate)
             {
-                // ~964 MB: the 1.30 pack is installed. Keep the original Validate / Reinstall / Uninstall page.
+                // Newest pack installed: keep the original Validate / Reinstall / Uninstall page.
                 lblManageDescription.Text =
-                    $"CWG {AssetsVersion} assets are installed ({FormatBytes(size)}).\r\nWhat would you like to do?";
+                    $"The CWG {AssetsVersion} models are installed and up to date.\r\nWhat would you like to do?";
                 tabWizard.ShowPage(tabPageManage);
                 return;
             }
 
             DialogResult answer = MessageBox.Show(this,
-                $"Your CWG art assets are out of date ({FormatBytes(size)} installed).\n\n" +
-                $"Install the new CWG {AssetsVersion} assets now?\n\n" +
+                $"Your CWG models are out of date: {check.Outdated:N0} of {check.Total:N0} files are missing " +
+                "or from an older pack.\n\n" +
+                $"Install the new CWG {AssetsVersion} models now?\n\n" +
                 "The old war3mapImported folder will be deleted and replaced with the new version.",
                 $"CWG {AssetsVersion} update available", MessageBoxButtons.YesNo, MessageBoxIcon.Information);
 
@@ -108,28 +112,6 @@ namespace CWGArtInstaller
 
             _replaceOldModels = true;
             await EnableLocalFilesAndContinueAsync(btnReinstall);
-        }
-
-        /// <summary>Total size in bytes of every file in the given folders (0 if they can't be read).</summary>
-        private static long GetFolderSize(string[] folders)
-        {
-            long total = 0;
-            foreach (string folder in folders)
-            {
-                try
-                {
-                    foreach (string file in Directory.EnumerateFiles(folder, "*", SearchOption.AllDirectories))
-                    {
-                        try { total += new FileInfo(file).Length; }
-                        catch { /* skip unreadable files */ }
-                    }
-                }
-                catch
-                {
-                    // Folder can't be read: count what we have.
-                }
-            }
-            return total;
         }
 
         /// <summary>True if a war3mapImported folder exists in the detected Warcraft III folder.</summary>
@@ -193,6 +175,8 @@ namespace CWGArtInstaller
             string selected = BrowseForWarcraftFolder(txtInstallPath.Text);
             if (selected == null) return;
 
+            // Picking the "Warcraft III" folder installs into its "_retail_" folder.
+            selected = WarcraftPathFinder.GetInstallTarget(selected);
             txtInstallPath.Text = selected;
             if (WarcraftPathFinder.LooksLikeWarcraftFolder(selected))
                 SetPathStatus("Warcraft III found in this folder.", false);
@@ -204,7 +188,7 @@ namespace CWGArtInstaller
         {
             using (var dialog = new FolderBrowserDialog
             {
-                Description = "Select your Warcraft III install folder",
+                Description = "Select your Warcraft III folder (the one that contains _retail_)",
                 ShowNewFolderButton = false
             })
             {
@@ -223,7 +207,10 @@ namespace CWGArtInstaller
 
         private async void btnInstallModels_Click(object sender, EventArgs e)
         {
-            string destination = txtInstallPath.Text.Trim().Trim('"');
+            // war3mapImported.zip is unzipped into "...\Warcraft III\_retail_" (or the chosen folder
+            // itself for a classic install without _retail_).
+            string destination = WarcraftPathFinder.GetInstallTarget(txtInstallPath.Text) ?? string.Empty;
+            txtInstallPath.Text = destination;
 
             if (destination.Length == 0 || !Directory.Exists(destination))
             {
@@ -288,7 +275,7 @@ namespace CWGArtInstaller
 
             try
             {
-                // 0) CWG 1.30 update: delete the old war3mapImported before downloading the new one.
+                // 0) Update: delete the old war3mapImported before downloading the new one.
                 if (_replaceOldModels)
                 {
                     lblDownloading.Text = $"Installing CWG {AssetsVersion} Assets";
@@ -322,9 +309,23 @@ namespace CWGArtInstaller
                 });
                 await Task.Run(() => ExtractZip(zipPath, destination, extractProgress, _cts.Token));
 
+                // 3) Confirm every file of the newest pack is now in place.
+                lblStatus.Text = "Checking installed files...";
+                PackManifest.CheckResult check = await Task.Run(() =>
+                    PackManifest.CheckFolder(Path.Combine(destination, WarcraftPathFinder.ModelsFolderName)));
+
                 progressBar.Value = 100;
-                lblStatus.Text = "Models installed to " + destination;
-                ShowResult(lblComplete, "Complete", Theme.Success);
+                if (check.UpToDate)
+                {
+                    lblStatus.Text = $"CWG {AssetsVersion} models installed to " + destination;
+                    ShowResult(lblComplete, "Complete", Theme.Success);
+                }
+                else
+                {
+                    lblStatus.Text = $"{check.Outdated:N0} of {check.Total:N0} files did not install correctly. " +
+                                     "Run the installer again.";
+                    ShowResult(lblComplete, "Failed", Theme.Error);
+                }
             }
             catch (OperationCanceledException)
             {
@@ -510,14 +511,14 @@ namespace CWGArtInstaller
             }
             else
             {
-                string[] found = WarcraftPathFinder.FindExistingModelFolders(path);
-                if (found.Length > 0)
+                PackManifest.CheckResult check = PackManifest.Check(path);
+                if (check.Installed)
                 {
-                    int files = CountFiles(found);
-                    modelsOk = files > 0;
+                    modelsOk = check.UpToDate;
                     modelsMessage = modelsOk
-                        ? $"war3mapImported found ({files} files): {found[0]}"
-                        : "war3mapImported exists but is empty: " + found[0];
+                        ? $"war3mapImported matches CWG {AssetsVersion} ({check.Total:N0} files): {check.Folder}"
+                        : $"war3mapImported is out of date: {check.Missing:N0} missing, {check.Changed:N0} from an " +
+                          $"older pack (of {check.Total:N0})";
                 }
                 else
                 {
@@ -537,18 +538,6 @@ namespace CWGArtInstaller
         {
             label.Text = (ok ? CheckMark : CrossMark) + "  " + message;
             label.ForeColor = ok ? Theme.Success : Theme.Error;
-        }
-
-        private static int CountFiles(string[] folders)
-        {
-            try
-            {
-                return folders.Sum(f => Directory.EnumerateFiles(f, "*", SearchOption.AllDirectories).Count());
-            }
-            catch
-            {
-                return 0;
-            }
         }
 
         // ───────────────────────── Manage page: Uninstall ─────────────────────────
@@ -665,6 +654,11 @@ namespace CWGArtInstaller
             }
 
             base.OnFormClosing(e);
+        }
+
+        private void lblTitle_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

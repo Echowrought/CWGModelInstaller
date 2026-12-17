@@ -1,12 +1,13 @@
 using System;
 using System.IO;
 
-namespace CWGArtInstaller
+namespace CWGModelInstaller
 {
     /// <summary>Reads the files in the project's assets folder, which are embedded inside the .exe.</summary>
     internal static class EmbeddedAssets
     {
-        public const string DownloadUrl = "CWGArtInstaller.Assets.download_url.txt";
+        public const string DownloadUrl = "CWGModelInstaller.Assets.download_url.txt";
+        public const string PackFiles = "CWGModelInstaller.Assets.pack_files.txt";
 
         public static Stream Open(string resourceName)
         {

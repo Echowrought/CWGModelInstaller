@@ -6,8 +6,8 @@
     <TargetFramework>net48</TargetFramework>
     <UseWindowsForms>true</UseWindowsForms>
     <LangVersion>latest</LangVersion>
-    <RootNamespace>CWGArtInstaller</RootNamespace>
-    <AssemblyName>CWGArtInstaller</AssemblyName>
+    <RootNamespace>CWGModelInstaller</RootNamespace>
+    <AssemblyName>CWGModelInstaller</AssemblyName>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <!-- CWG logo: used for the .exe in Explorer, the taskbar and the window's title bar. -->
     <ApplicationIcon>assets\cwg.ico</ApplicationIcon>
@@ -20,17 +20,17 @@
     product or description looks anonymous to antivirus machine-learning scanners, so fill these in.
   -->
   <PropertyGroup>
-    <Product>CWG Art Installer</Product>
-    <AssemblyTitle>CWG Art Installer</AssemblyTitle>
-    <Description>Installs the CWG 1.30 art assets (war3mapImported) for Warcraft III.</Description>
+    <Product>CWG Model Installer</Product>
+    <AssemblyTitle>CWG Model Installer</AssemblyTitle>
+    <Description>Installs the CWG 1.36 Model Assets (war3mapImported) for Warcraft III.</Description>
     <Company>Echowrought</Company>
     <Authors>Echowrought</Authors>
     <Copyright>Copyright (c) 2026 Echowrought</Copyright>
-    <Version>1.30.0</Version>
-    <FileVersion>1.30.0.0</FileVersion>
-    <AssemblyVersion>1.30.0.0</AssemblyVersion>
+    <Version>1.36.0</Version>
+    <FileVersion>1.36.0.0</FileVersion>
+    <AssemblyVersion>1.36.0.0</AssemblyVersion>
     <NeutralLanguage>en-US</NeutralLanguage>
-    <RepositoryUrl>https://github.com/Echowrought/CWGArtInstaller</RepositoryUrl>
+    <RepositoryUrl>https://github.com/Echowrought/CWGModelInstaller</RepositoryUrl>
     <Deterministic>true</Deterministic>
   </PropertyGroup>
 
@@ -54,11 +54,13 @@
 
   <!--
     The assets are compiled INTO the .exe as embedded resources.
-    Nothing is copied to the output folder, so players only see CWGArtInstaller.exe.
+    Nothing is copied to the output folder, so players only see CWGModelInstaller.exe.
   -->
   <ItemGroup>
     <None Remove="assets\**" />
-    <EmbeddedResource Include="assets\download_url.txt" LogicalName="CWGArtInstaller.Assets.download_url.txt" />
+    <EmbeddedResource Include="assets\download_url.txt" LogicalName="CWGModelInstaller.Assets.download_url.txt" />
+    <!-- Every file and size in the newest war3mapImported.zip, used to check the installed version. -->
+    <EmbeddedResource Include="assets\pack_files.txt" LogicalName="CWGModelInstaller.Assets.pack_files.txt" />
   </ItemGroup>
 
 </Project>

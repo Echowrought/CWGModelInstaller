@@ -4,7 +4,7 @@ using System.Drawing.Drawing2D;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
-namespace CWGArtInstaller
+namespace CWGModelInstaller
 {
     /// <summary>
     /// Dark, modern look for the installer. Applied at runtime by <see cref="Apply"/>, so the
