@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files"><UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier></Filter>
+    <Filter Include="Header Files"><UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier></Filter>
+    <Filter Include="Resource Files"><UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier></Filter>
+    <Filter Include="Third Party"><UniqueIdentifier>{2C3B1A10-7D4E-4F5A-8B6C-9D0E1F2A3B4D}</UniqueIdentifier></Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\download.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\main.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\pack.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\registry.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\theme.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\unzip.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\util.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\warcraft.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="third_party\miniz\miniz.c"><Filter>Third Party</Filter></ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\core.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="src\theme.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="res\resource.h"><Filter>Resource Files</Filter></ClInclude>
+    <ClInclude Include="third_party\miniz\miniz.h"><Filter>Third Party</Filter></ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="res\app.rc"><Filter>Resource Files</Filter></ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="res\app.manifest"><Filter>Resource Files</Filter></None>
+    <None Include="build-mingw.sh" />
+  </ItemGroup>
+</Project>

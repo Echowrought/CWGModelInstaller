@@ -8,3 +8,8 @@
 
 # .reg files are UTF-16 and are embedded in the .exe byte-for-byte: never convert them.
 *.reg     -text
+
+# C++ version
+*.vcxproj text eol=crlf
+*.filters text eol=crlf
+*.sh      text eol=lf

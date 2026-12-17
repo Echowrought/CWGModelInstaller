@@ -127,3 +127,5 @@ Get-ChildItem war3mapImported -Recurse -File | ForEach-Object { "war3mapImported
 ```
 
 Then rebuild.
+
+**C++ version.** The `cpp/` folder holds a native Win32 C++ version of the same installer: one `CWGModelInstaller.exe` that needs no .NET or Visual C++ runtime. It uses the same icon, download link and `pack_files.txt` from `CWGModelInstaller/assets`. See `cpp/README.md` for how to build it.
